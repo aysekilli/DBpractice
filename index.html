@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3NF &amp; ACID Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>3NF &amp; ACID Lab</span>
+      <small data-en="Practice + Sleep Study EER">Pratik + Uyku Çalışması EER</small>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Mod seçimi" data-en-label="Mode switcher">
+      <button id="tab-practice" type="button" role="tab" aria-selected="true" aria-controls="view-practice" data-en="Practice Lab">Pratik Lab</button>
+      <button id="tab-project" type="button" role="tab" aria-selected="false" aria-controls="view-project" data-en="Project Schema">Proje Şeması</button>
+    </div>
+
+    <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+  </header>
+
+  <main>
+    <section id="view-practice" role="tabpanel" aria-labelledby="tab-practice">
+      <div class="band band-blue">
+        <div class="section-head">
+          <div>
+            <h1 data-en="3NF &amp; ER Practice">3NF ve ER Pratik</h1>
+            <p data-en="Pick the Primary Key, the violated normal form, offending columns, and ER cardinality. Verify your answer before revealing the 3NF split.">
+              Birincil anahtarı (PK), ihlal edilen normal formu, sorunlu sütunları ve ER kardinalitesini seç. Önce kontrol et, sonra 3NF çözümünü gör.
+            </p>
+          </div>
+          <div id="practice-meter" class="meter" aria-live="polite">0 / 5</div>
+        </div>
+
+        <div id="ex-strip" class="strip" role="group" aria-label="Egzersiz seçici" data-en-label="Exercise selector"></div>
+
+        <div class="split-2">
+          <div class="panel">
+            <h3 id="ex-title"></h3>
+            <p id="ex-prompt" class="muted"></p>
+
+            <div class="table-wrap">
+              <table id="ex-table"></table>
+            </div>
+
+            <div class="step-group">
+              <span class="step-label" data-en="1. Primary Key (PK) - select one or more">1. Birincil Anahtar (PK) - bir veya daha fazla seç</span>
+              <div id="pk-chips" class="chips"></div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-label" data-en="2. Lowest violated Normal Form">2. İhlal edilen ilk Normal Form</span>
+              <div id="norm-chips" class="chips"></div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-label" data-en="3. Offending columns (partial / transitive / non-atomic)">3. Sorunlu sütunlar (kısmi / geçişli / atomik olmayan)</span>
+              <div id="off-chips" class="chips"></div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-label" data-en="4. ER Cardinality between main entities">4. Ana varlıklar arası ER Kardinalitesi</span>
+              <div id="card-chips" class="chips"></div>
+            </div>
+
+            <div class="actions">
+              <button id="btn-check" class="btn btn-primary" type="button" data-en="Check Answer">Kontrol Et</button>
+              <button id="btn-reveal" class="btn btn-accent" type="button" data-en="Show 3NF Solution">3NF Çözümünü Göster</button>
+              <button id="btn-reset-ex" class="btn btn-ghost" type="button" data-en="Reset">Sıfırla</button>
+            </div>
+
+            <div id="practice-feedback" class="feedback" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="panel">
+            <h3 data-en="3NF Decomposition &amp; FDs">3NF Bölünme ve Fonksiyonel Bağımlılıklar</h3>
+            <p id="solution-hint" class="muted" data-en="Check your answer or click Show 3NF Solution to inspect the functional dependencies, split tables, and mini ER diagram.">
+              Cevabını kontrol et ya da 3NF Çözümünü Göster butonuna basarak fonksiyonel bağımlılıkları, bölünmüş tabloları ve mini ER diyagramını gör.
+            </p>
+            <div id="solution-body" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band band-sand">
+        <div class="section-head">
+          <div>
+            <h2 data-en="ACID Scenarios Drill">ACID Senaryoları</h2>
+            <p data-en="Read each database failure or concurrency bug and pick which ACID property protects against it.">
+              Her veritabanı hatasını oku ve onu engelleyen ACID özelliğini (A, C, I veya D) seç.
+            </p>
+          </div>
+          <div id="acid-meter" class="meter" aria-live="polite">0 / 4</div>
+        </div>
+        <div id="acid-grid" class="acid-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-project" role="tabpanel" aria-labelledby="tab-project" hidden>
+      <div class="band band-paper">
+        <div class="section-head">
+          <div>
+            <h1 data-en="Sleep Study EER Schema">Uyku Çalışması EER Şeması</h1>
+            <p data-en="Exact 7-table schema from your Phase II diagram. Click any table to inspect columns, PK/FK keys, and 3NF notes. Solid lines are identifying, dashed lines are non-identifying.">
+              Phase II diyagramındaki birebir 7 tabloluk şema. Sütunları ve PK/FK bilgilerini görmek için herhangi bir tabloya tıkla. Düz çizgiler identifying, kesikli çizgiler non-identifying ilişkidir.
+            </p>
+          </div>
+          <div id="schema-meter" class="meter" aria-live="polite">0 / 5</div>
+        </div>
+
+        <div class="split-2">
+          <div class="eer-wrap">
+            <svg id="eer-svg" class="eer-svg" viewBox="0 0 945 730" role="img" aria-label="Sleep Study EER diagram"></svg>
+          </div>
+
+          <div class="panel">
+            <h3 id="insp-title" data-en="Select a table">Bir tablo seç</h3>
+            <p id="insp-role" class="muted"></p>
+            <div id="insp-table-wrap" class="table-wrap" hidden>
+              <table id="insp-table"></table>
+            </div>
+            <h3 style="margin-top: 20px;" data-en="Active 3NF &amp; ACID Findings">Aktif 3NF ve ACID Bulguları</h3>
+            <ul id="warn-list" class="warn-list" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="band band-blue">
+        <div class="section-head">
+          <div>
+            <h2 data-en="3NF &amp; ACID Fix Workbench">3NF ve ACID Düzeltme Tezgahı</h2>
+            <p data-en="Toggle improvements to watch the EER diagram and MySQL 8 DDL update live, including a Phase II rubric-ready Stored Procedure and View.">
+              Düzeltmeleri açıp kapatarak EER diyagramının ve MySQL 8 DDL çıktısının canlı güncellenmesini izle. Stored Procedure ve View dahildir.
+            </p>
+          </div>
+          <div class="actions" style="margin-top: 0;">
+            <button id="btn-apply-all" class="btn btn-primary" type="button" data-en="Apply All">Tümünü Uygula</button>
+            <button id="btn-reset-fixes" class="btn btn-ghost" type="button" data-en="Reset">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="split-even">
+          <div id="fix-list" class="fix-list"></div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px;">
+              <strong data-en="Live MySQL 8 DDL">Canlı MySQL 8 DDL</strong>
+              <button id="btn-copy-sql" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.84rem;" data-en="Copy SQL">SQL Kopyala</button>
+            </div>
+            <pre id="sql-out" class="sql-box" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>3NF &amp; ACID Lab</span>
+    <span data-en="Offline interactive workbench for Project Phase II">Project Phase II için çevrimdışı interaktif çalışma alanı</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
